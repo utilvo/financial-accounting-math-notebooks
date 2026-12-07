@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "precision": "decimal.Decimal (28-digit precision, ROUND_HALF_UP to $0.01)",
+    "standards": [
+      "CFPB Regulation Z (12 CFR Part 1026, Appendix J)",
+      "CFPB Regulation DD (12 CFR Part 1030, Appendix A)",
+      "IFRS IAS 16 (Property, Plant and Equipment)",
+      "IRS Publication 946 (MACRS Table A-1 Half-Year Convention)",
+      "FASB ASC 740 (Income Taxes / Deferred Tax Liabilities)"
+    ]
+  },
+  "compound_interest": {
+    "input": {
+      "principal": "10000",
+      "nominal_rate": "0.05",
+      "periods_per_year": 12,
+      "years": 10
+    },
+    "expected": {
+      "ending_balance": "16470.09",
+      "interest_earned": "6470.09",
+      "ear": "0.051162"
+    }
+  },
+  "reg_dd_apy": {
+    "input": {
+      "principal": "10000",
+      "interest_earned": "511.62",
+      "days_in_term": 365
+    },
+    "expected": {
+      "apy_pct": "5.12"
+    }
+  },
+  "amortization": {
+    "input": {
+      "principal": "308000",
+      "annual_rate": "0.0675",
+      "term_months": 360
+    },
+    "expected": {
+      "monthly_payment": "1997.68",
+      "total_interest": "411167.61",
+      "total_paid": "719167.61",
+      "final_ending_balance": "0.00"
+    }
+  },
+  "mortgage_points_5yr": {
+    "input": {
+      "loan_amount": "308000",
+      "rate_without_points": "0.0675",
+      "rate_with_points": "0.06375",
+      "points_percent": "1.5",
+      "term_months": 360,
+      "hold_months": 60,
+      "opportunity_cost_annual": "0.045"
+    },
+    "expected": {
+      "points_cost": "4620.00",
+      "monthly_savings": "76.16",
+      "simple_breakeven_months": "60.7",
+      "ending_balance_diff": "1233.64",
+      "net_nominal_advantage_at_hold": "1183.24",
+      "npv_advantage_at_hold": "450.67"
+    }
+  },
+  "depreciation_ddb_switch": {
+    "input": {
+      "cost": "25000",
+      "salvage": "2500",
+      "useful_life_years": 5
+    },
+    "expected_expenses": [
+      "10000.00",
+      "6000.00",
+      "3600.00",
+      "2160.00",
+      "740.00"
+    ],
+    "expected_ending_book_value": "2500.00"
+  },
+  "depreciation_macrs_5yr": {
+    "input": {
+      "unadjusted_basis": "25000",
+      "recovery_period_years": 5
+    },
+    "expected_expenses": [
+      "5000.00",
+      "8000.00",
+      "4800.00",
+      "2880.00",
+      "2880.00",
+      "1440.00"
+    ],
+    "expected_ending_book_value": "0.00"
+  },
+  "margin_markup": {
+    "input": {
+      "revenue": "125.00",
+      "cost": "80.00"
+    },
+    "expected": {
+      "gross_profit": "45.00",
+      "gross_margin_pct": "36.00",
+      "markup_pct": "56.25"
+    }
+  },
+  "breakeven": {
+    "input": {
+      "fixed_costs": "45000",
+      "unit_price": "125.00",
+      "unit_variable_cost": "80.00"
+    },
+    "expected": {
+      "unit_contribution_margin": "45.00",
+      "breakeven_units": "1000.00",
+      "breakeven_revenue": "125000.00"
+    }
+  }
+}
